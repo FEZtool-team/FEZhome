@@ -58,7 +58,7 @@ export const team: Member[] = [
       { kind: "x", label: "X", href: "https://x.com/aradfarahani" },
       { kind: "instagram", label: "Instagram", href: "https://www.instagram.com/arad.farahani" },
       { kind: "leetcode", label: "LeetCode", href: "https://leetcode.com/u/aradfarahani/" },
-      { kind: "website", label: "Google Developer profile", href: "https://g.dev/aradfarahani" },
+      { kind: "website", label: "Personal Webpage", href: "https://aradfarahani.com/" },
     ],
   },
   {
