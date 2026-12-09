@@ -10,10 +10,6 @@ const siteTitle = "FEZtool: Free & Easy tools for Earth sciences";
 const siteDescription =
   "FEZtool builds free, open-source Python tools for remote sensing, climate and geohazards. FEZrs, our multispectral image-processing library, is available on PyPI and conda.";
 
-// FEZSaaS backend. The request form posts here and the status page reads from it.
-// Local dev: the API runs on :8000 (`make dev` in FEZSaaS).
-const fezsaasUrl = (process.env.NUXT_PUBLIC_FEZSAAS_URL || "http://localhost:8000").replace(/\/$/, "");
-
 // Tailwind color scale backed by the RGB-channel CSS variables in main.css.
 const scale = (name: string, steps: number[]) =>
   Object.fromEntries(
@@ -30,6 +26,7 @@ const themeScript = `(function(){try{var p=localStorage.getItem("fez-theme");var
 // renders its own <script> wrapper; the loader honours a "shahin_opt_out"
 // localStorage flag and is a no-op when it is set.
 const shahinScript = `!function(e,t,n){try{if("1"===e.localStorage.getItem("shahin_opt_out"))return}catch(o){}var i=t.getElementsByTagName("script")[0],t=t.createElement("script"),a=(t.async=!0,t.defer=!0,"https://"+n.s+"/_/"+(new Date).toISOString().split("T")[0].replace(/-/g,""));"WeakSet"in e&&"URLSearchParams"in e&&"entries"in Object&&"Promise"in e&&"any"in Promise?(t.setAttribute("data-i",e.btoa(encodeURIComponent(JSON.stringify(n)))),t.src=a+"/a.js"):(e.shahin_lid=n,t.src=a+"/l.js"),i.parentNode.insertBefore(t,i)}(window,document,{"i":"89fe5480a396","s":"sp.shahin.live"});`;
+
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -64,7 +61,7 @@ export default defineNuxtConfig({
   css: ["~/assets/css/main.css"],
 
   runtimeConfig: {
-    public: { siteUrl, fezsaasUrl },
+    public: { siteUrl },
   },
 
   experimental: {
@@ -78,8 +75,6 @@ export default defineNuxtConfig({
     "nitro:init": (nitro) => {
       const pages = new Set<string>();
       nitro.hooks.hook("prerender:route", (route) => {
-        // /request is a tokenized status page: it must not be indexed or listed.
-        if (route.route.startsWith("/request")) return;
         if (!route.error && route.contentType?.startsWith("text/html") && !route.route.endsWith(".html")) {
           pages.add(route.route.endsWith("/") ? route.route : `${route.route}/`);
         }
@@ -163,10 +158,7 @@ export default defineNuxtConfig({
     preset: "github-pages",
     prerender: {
       crawlLinks: true,
-      // /request must exist as a static page: GitHub Pages cannot serve a
-      // dynamic route for arbitrary refs, so the ref and tokens arrive as query
-      // parameters (?ref=…&t=…&v=…&invite=…).
-      routes: ["/", "/request"],
+      routes: ["/"],
     },
   },
 
