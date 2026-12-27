@@ -27,6 +27,10 @@ const themeScript = `(function(){try{var p=localStorage.getItem("fez-theme");var
 // localStorage flag and is a no-op when it is set.
 const shahinScript = `!function(e,t,n){try{if("1"===e.localStorage.getItem("shahin_opt_out"))return}catch(o){}var i=t.getElementsByTagName("script")[0],t=t.createElement("script"),a=(t.async=!0,t.defer=!0,"https://"+n.s+"/_/"+(new Date).toISOString().split("T")[0].replace(/-/g,""));"WeakSet"in e&&"URLSearchParams"in e&&"entries"in Object&&"Promise"in e&&"any"in Promise?(t.setAttribute("data-i",e.btoa(encodeURIComponent(JSON.stringify(n)))),t.src=a+"/a.js"):(e.shahin_lid=n,t.src=a+"/l.js"),i.parentNode.insertBefore(t,i)}(window,document,{"i":"89fe5480a396","s":"sp.shahin.live"});`;
 
+// Google Analytics 4 (GA4), site-wide.
+const gaMeasurementId = "G-HVEBJNEWWC";
+const gaScript = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","${gaMeasurementId}");`;
+
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -48,6 +52,8 @@ export default defineNuxtConfig({
       script: [
         { innerHTML: themeScript, tagPosition: "head" },
         { innerHTML: shahinScript, tagPosition: "head" },
+        { src: `https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`, async: true, tagPosition: "head" },
+        { innerHTML: gaScript, tagPosition: "head" },
       ],
       link: [
         { rel: "icon", type: "image/svg+xml", href: `${baseURL}favicon.svg` },
